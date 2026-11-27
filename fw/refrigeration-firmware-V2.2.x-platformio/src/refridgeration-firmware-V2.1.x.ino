@@ -122,28 +122,33 @@ void loop() {
         // Measure the temps and compare.
         for (int i = 0; i < NUM_TEMP_SENSORS; i++) {
             if (ts_vals[i] >= GLOBAL_TEMPERATURE_CUTOUT) {
+                //  Serial.println("Overtemp Error: ");
+                sm.change_state(STATE_STOP);
                 temp_error_passed = false;
 
             } else if (ts_vals[i] >= GLOBAL_TEMPERATURE_WARNING) {
+                //   Serial.println("Overtemp Warning: ");
                 temp_warn_passed = false;
             }
         }
 
         // send warnings.
         if (!temp_error_passed) {
+            //   Serial.println("Overtemp error detected");
             if (!overtemp_error_sent) {
                 Serial.println(F("{\"ERROR\":\"Temperature cut-out reached, stopping experiment\"}"));
                 last_error_msg_mS = millis();
                 overtemp_error_sent = true;
             }
         } else if (!temp_warn_passed) {
+            //  Serial.println("Overtemp warning detected");
             if (!overtemp_warning_sent) {
                 Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
                 last_warn_msg_mS = millis();
                 overtemp_warning_sent = true;
             }
-            Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
-        } else {
+        }
+        if (overtemp_warning_sent || overtemp_error_sent) {
             if (millis() - last_warn_msg_mS >= 5000) {
                 overtemp_warning_sent = false;
             }

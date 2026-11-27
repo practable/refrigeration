@@ -1,4 +1,4 @@
-# 1 "C:\\Users\\iwheard\\AppData\\Local\\Temp\\tmpyyjhcc6h"
+# 1 "C:\\Users\\iwheard\\AppData\\Local\\Temp\\tmpzt8r232x"
 #include <Arduino.h>
 # 1 "C:/Users/iwheard/Documents/0000-arduino/refrigeration/fw/refrigeration-firmware-V2.2.x-platformio/src/refridgeration-firmware-V2.1.x.ino"
 # 31 "C:/Users/iwheard/Documents/0000-arduino/refrigeration/fw/refrigeration-firmware-V2.2.x-platformio/src/refridgeration-firmware-V2.1.x.ino"
@@ -98,28 +98,33 @@ void loop() {
 
         for (int i = 0; i < NUM_TEMP_SENSORS; i++) {
             if (ts_vals[i] >= GLOBAL_TEMPERATURE_CUTOUT) {
+
+                sm.change_state(STATE_STOP);
                 temp_error_passed = false;
 
             } else if (ts_vals[i] >= GLOBAL_TEMPERATURE_WARNING) {
+
                 temp_warn_passed = false;
             }
         }
 
 
         if (!temp_error_passed) {
+
             if (!overtemp_error_sent) {
                 Serial.println(F("{\"ERROR\":\"Temperature cut-out reached, stopping experiment\"}"));
                 last_error_msg_mS = millis();
                 overtemp_error_sent = true;
             }
         } else if (!temp_warn_passed) {
+
             if (!overtemp_warning_sent) {
                 Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
                 last_warn_msg_mS = millis();
                 overtemp_warning_sent = true;
             }
-            Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
-        } else {
+        }
+        if (overtemp_warning_sent || overtemp_error_sent) {
             if (millis() - last_warn_msg_mS >= 5000) {
                 overtemp_warning_sent = false;
             }
