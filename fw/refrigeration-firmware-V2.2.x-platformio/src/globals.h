@@ -31,8 +31,8 @@
 
 #define LIGHTS_ACTIVE_TIME_MINUTES 60 // = 1 hour
 #define GLOBAL_TIMEOUT_MINUTES 60     // = 1 hour
-#define GLOBAL_TEMPERATURE_CUTOUT 55  // 85.0degC
-#define GLOBAL_TEMPERATURE_WARNING 50 // 81.0degC
+#define GLOBAL_TEMPERATURE_CUTOUT 83  // 85.0degC
+#define GLOBAL_TEMPERATURE_WARNING 79 // 81.0degC
 
 extern byte mac[];
 
