@@ -17,7 +17,7 @@
 
 // Program Attributes
 #define PROGRAM_NAME "refrigeration-V2"
-#define FIRMWARE_VERSION "2.2.0"
+#define FIRMWARE_VERSION "2.2.1"
 #define DEVELOPER "Imogen-Wren"
 
 #define ETHERNET_SHIELD 'D'
@@ -29,8 +29,10 @@
 #define ADAM6224E_ACTIVE true
 #define I2C_ACTIVE true
 
-#define LIGHTS_ACTIVE_TIME_mS 3600000 // = 15 min
-#define GLOBAL_TIMEOUT_mS 3600000     // = 1h
+#define LIGHTS_ACTIVE_TIME_MINUTES 60 // = 1 hour
+#define GLOBAL_TIMEOUT_MINUTES 60     // = 1 hour
+#define GLOBAL_TEMPERATURE_CUTOUT 85  // 85.0degC
+#define GLOBAL_TEMPERATURE_WARNING 81 // 81.0degC
 
 extern byte mac[];
 
@@ -130,5 +132,11 @@ extern EthernetClient ethClient;
 extern adamFunctions adams;
 
 extern bool experiment_active;
+
+extern uint32_t last_warn_msg_mS;
+extern uint32_t last_error_msg_mS;
+
+extern bool overtemp_warning_sent;
+extern bool overtemp_error_sent;
 
 #endif

@@ -100,15 +100,74 @@ void loop() {
     }
 
     if (lights_active) {
-        if (millis() - lights_active_time_mS >= LIGHTS_ACTIVE_TIME_mS) { // If lights timer runs out
+        if (millis() - lights_active_time_mS >= LIGHTS_ACTIVE_TIME_MINUTES * 60000UL) { // If lights timer runs out
             // smState = STATE_LIGHTS_OFF;
             sm.change_state(STATE_LIGHTS);
         }
     }
+
+    // Active Experiment Safety Checks
     if (experiment_active) {
-        if (millis() - last_cmd_rx_mS >= GLOBAL_TIMEOUT_mS) {
+        // Safety Timeout
+        if (millis() - last_cmd_rx_mS >= GLOBAL_TIMEOUT_MINUTES * 60000UL) { // If no command received for GLOBAL_TIMEOUT_MINUTES
             experiment_active = false;
+            Serial.println(F("{\"WARNING\":\"Experiment timed out, stopping experiment\"}"));
+            sm.change_state(STATE_STOP);
+        }
+
+        // Overtime Limits
+        bool temp_warn_passed = true;
+        bool temp_error_passed = true;
+
+        // Measure the temps and compare.
+        for (int i = 0; i < NUM_TEMP_SENSORS; i++) {
+            if (ts_vals[i] >= GLOBAL_TEMPERATURE_CUTOUT) {
+                temp_error_passed = false;
+
+            } else if (ts_vals[i] >= GLOBAL_TEMPERATURE_WARNING) {
+                temp_warn_passed = false;
+            }
+        }
+
+        // send warnings.
+        if (!temp_error_passed) {
+            if (!overtemp_error_sent) {
+                Serial.println(F("{\"ERROR\":\"Temperature cut-out reached, stopping experiment\"}"));
+                last_error_msg_mS = millis();
+                overtemp_error_sent = true;
+            }
+        } else if (!temp_warn_passed) {
+            if (!overtemp_warning_sent) {
+                Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
+                last_warn_msg_mS = millis();
+                overtemp_warning_sent = true;
+            }
+            Serial.println(F("{\"WARNING\":\"Temperature approaching cut-out\"}"));
+        } else {
+            if (millis() - last_warn_msg_mS >= 5000) {
+                overtemp_warning_sent = false;
+            }
+            if (millis() - last_error_msg_mS >= 5000) {
+                overtemp_error_sent = false;
+            }
+        }
+    }
+
+    // cooldown state -> probably not going to be used
+    if (sm.get_state() == STATE_COOLDOWN) {
+        bool passed = true;
+        for (int i = 0; i < NUM_TEMP_SENSORS; i++) {
+            if (ts_vals[i] >= GLOBAL_TEMPERATURE_WARNING) {
+                passed = false;
+                break;
+            }
+        }
+        if (passed) {
             sm.change_state(STATE_STOP);
         }
     }
+    //  Serial.println(lights_active ? "lights_active: true" : "lights_active: false");
+    //  Serial.println((experiment_active) ? "experiment_active: true" : "experiment_active: false");
+    //  Serial.print("time_since_last_cmd: ");
+    //  Serial.println(millis() - last_cmd_rx_mS);
 }

@@ -114,3 +114,9 @@ EthernetClient ethClient;
 adamFunctions adams;
 
 bool experiment_active = false;
+
+uint32_t last_warn_msg_mS;
+uint32_t last_error_msg_mS;
+
+bool overtemp_warning_sent;
+bool overtemp_error_sent;

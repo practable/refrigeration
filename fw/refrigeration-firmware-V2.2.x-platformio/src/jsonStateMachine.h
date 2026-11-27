@@ -50,6 +50,7 @@ class stateMachine {
     void sm_state_evapspeed(jsonStateData_t &stateData);  // set the speed of the evaporation fan
     void sm_state_condspeed(jsonStateData_t &stateData);  // Set the speed of the condensing fan
     void sm_state_regas(jsonStateData_t &stateData);      // enter regas state (what does this mean rn?)
+    void sm_state_cooldown(jsonStateData_t &stateData);   // enter cooldown state
     void sm_state_quickstart(jsonStateData_t &stateData); // set up fridge with default working values (what does this mean?)
 
     // Common & Utility States
@@ -87,6 +88,7 @@ class stateMachine {
                                                      {STATE_EVAP_SPEED, &stateMachine::sm_state_evapspeed},
                                                      {STATE_COND_SPEED, &stateMachine::sm_state_condspeed},
                                                      {STATE_REGAS, &stateMachine::sm_state_regas},
+                                                     {STATE_COOLDOWN, &stateMachine::sm_state_cooldown},
                                                      {STATE_QUICKSTART, &stateMachine::sm_state_quickstart},
                                                      {STATE_SAMPLERATE, &stateMachine::sm_state_samplerate},
                                                      {STATE_PRINTRATE, &stateMachine::sm_state_printrate},

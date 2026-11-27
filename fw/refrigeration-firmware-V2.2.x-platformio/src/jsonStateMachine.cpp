@@ -71,9 +71,10 @@ void stateMachine::sm_state_stop(jsonStateData_t &stateData) {
 #endif
         stateData.uintData++;                            // just to stop compiler warnings about unused variable
         adams.set_DO(ADAM6052_B, ADAM6052B_COMP, false); // turn off compressor
-        adams.set_AO(ADAM6224_E, COND_FAN, 0);           // set condensing fan speed to 0
-        adams.set_AO(ADAM6224_E, EVAP_FAN, 0);           // set evaporation fan speed to 0
-        delay(1000);
+        delay(2000);
+        adams.set_AO(ADAM6224_E, COND_FAN, 0); // set condensing fan speed to 0
+        adams.set_AO(ADAM6224_E, EVAP_FAN, 0); // set evaporation fan speed to 0
+        delay(2000);
         adams.set_DO(ADAM6052_B, ADAM6052B_COND, false); // turn off condensing fan
         adams.set_DO(ADAM6052_B, ADAM6052B_EVAP, false); // turn off evaporation fan
         delay(2000);                                     // wait 2 seconds for compressor to stop & flow to slow down
@@ -254,7 +255,7 @@ void stateMachine::sm_state_condspeed(jsonStateData_t &stateData) {
             adcVal = 4095; // limit to max value for 12 bit DAC
         }
         // adams.adamsCtrl[ADAM6224_E].sendCMD(HOLDING_REGISTERS, COND_FAN, 0x01, adcVal); // (type, address, bytes) send command to set speed of evaporation fan
-        adams.set_AO(ADAM6224_E, COND_FAN, adcVal); // (type, address, bytes) send command to set speed of evaporation fan
+        adams.set_AO(ADAM6224_E, COND_FAN, adcVal); // (type, address, bytes) send command to set speed of condensing fan
         lastState = smState;
     }
     smState = STATE_WAIT;
@@ -272,13 +273,43 @@ void stateMachine::sm_state_regas(jsonStateData_t &stateData) {
     smState = STATE_WAIT;
 }
 
+// enter cooldown state
+void stateMachine::sm_state_cooldown(jsonStateData_t &stateData) {
+    if (lastState != smState) {
+#if DEBUG_STATES == true
+        Serial.println(F("state: COOLDOWN"));
+#endif
+        adams.set_DO(ADAM6052_B, ADAM6052B_EVAP, true);  // turn on evaporation fan
+        adams.set_DO(ADAM6052_B, ADAM6052B_COND, true);  // turn on condensing fan
+        adams.set_AO_voltage(ADAM6224_E, EVAP_FAN, 5.0); // Set evap fan to 5V
+        adams.set_AO_voltage(ADAM6224_E, COND_FAN, 8.0); // Set cond fan to 8V
+        adams.setAll_DO(ADAM6052_A, 0b00111111);         // open (most) valves
+        adams.set_DO(ADAM6052_B, ADAM6052B_COMP, true);  // turn on compressor
+        Serial.println(F("{\"WARNING\":\"Cooldown initiated\"}"));
+        experiment_active = true;
+        lastState = smState;
+    }
+
+    // smState = STATE_WAIT;
+}
+
 // set up fridge with default working values (what does this mean?)
 void stateMachine::sm_state_quickstart(jsonStateData_t &stateData) {
     if (lastState != smState) {
 #if DEBUG_STATES == true
         Serial.println(F("state: QUICKSTART"));
 #endif
-        Serial.println(stateData.msg);
+        Serial.println(F("{\"INFO\":\"Quickstart initiated\"}"));
+        adams.set_DO(ADAM6052_B, ADAM6052B_EVAP, true); // turn on evaporation fan
+        adams.set_DO(ADAM6052_B, ADAM6052B_COND, true); // turn on condensing fan
+        delay(1000);
+        adams.set_AO_voltage(ADAM6224_E, EVAP_FAN, 5.0); // Set evap fan to 5V
+        adams.set_AO_voltage(ADAM6224_E, COND_FAN, 5.0); // Set cond fan to 5V
+        delay(6000);
+        adams.setAll_DO(ADAM6052_A, 0b00110001); // open (most) valves
+        delay(5000);
+        adams.set_DO(ADAM6052_B, ADAM6052B_COMP, true); // turn on compressor
+
         experiment_active = true;
         lastState = smState;
     }

@@ -25,6 +25,8 @@ enum adamName_t {
     ADAM6224_E,
 };
 
+enum ADAM6052_A_DO_t { V1, V2, V3, V4, V5, V6, V7 };
+
 enum ADAM6052_B_DO_t {
     ADAM6052B_COND,
     ADAM6052B_EVAP,
@@ -44,6 +46,7 @@ class adamFunctions {
     void setAll_DO(adamName_t unit, int coilState);
 
     void set_AO(adamName_t unit, int registerNum, uint16_t value);
+    void set_AO_voltage(adamName_t unit, int registerNum, float voltage);
 
     void sample_adam6052A();
     void sample_adam6052B();

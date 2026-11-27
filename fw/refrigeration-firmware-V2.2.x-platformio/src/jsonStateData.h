@@ -35,6 +35,7 @@ typedef enum {
     STATE_EVAP_SPEED,
     STATE_COND_SPEED,
     STATE_REGAS,
+    STATE_COOLDOWN,
     STATE_QUICKSTART,
     STATE_SAMPLERATE,
     STATE_PRINTRATE,
@@ -63,18 +64,19 @@ const char state11[] PROGMEM = "FANS_SPEED";
 const char state12[] PROGMEM = "EVAP_SPEED";
 const char state13[] PROGMEM = "COND_SPEED";
 const char state14[] PROGMEM = "REGAS";
-const char state15[] PROGMEM = "QUICKSTART";
-const char state16[] PROGMEM = "SMPLRT";
-const char state17[] PROGMEM = "PRINTRT";
-const char state18[] PROGMEM = "STREAM";
-const char state19[] PROGMEM = "STPSTREAM";
-const char state20[] PROGMEM = "SETSECRET";
-const char state21[] PROGMEM = "RESET";
-const char state22[] PROGMEM = "INFO";
-const char state23[] PROGMEM = "HELP";
+const char state15[] PROGMEM = "COOLDOWN";
+const char state16[] PROGMEM = "QUICKSTART";
+const char state17[] PROGMEM = "SMPLRT";
+const char state18[] PROGMEM = "PRINTRT";
+const char state19[] PROGMEM = "STREAM";
+const char state20[] PROGMEM = "STPSTREAM";
+const char state21[] PROGMEM = "SETSECRET";
+const char state22[] PROGMEM = "RESET";
+const char state23[] PROGMEM = "INFO";
+const char state24[] PROGMEM = "HELP";
 
-const char *const stateNames[NUM_STATES] PROGMEM = {state0,  state1,  state2,  state3,  state4,  state5,  state6,  state7,  state8,  state9,  state10, state11,
-                                                    state12, state13, state14, state15, state16, state17, state18, state19, state20, state21, state22, state23};
+const char *const stateNames[NUM_STATES] PROGMEM = {state0,  state1,  state2,  state3,  state4,  state5,  state6,  state7,  state8,  state9,  state10, state11, state12,
+                                                    state13, state14, state15, state16, state17, state18, state19, state20, state21, state22, state23, state24};
 
 /* ESP32 version
 // constexpr const char  stateNames[NUM_STATES] PROGMEM = {              // force newline
@@ -155,6 +157,7 @@ const jsonStateMapData_t jsonStateMap[] = {{"na", dataTypes_t::EMPTY, STATE_NULL
                                            {"evapspeed", dataTypes_t::FLOAT, STATE_EVAP_SPEED},
                                            {"condspeed", dataTypes_t::FLOAT, STATE_COND_SPEED},
                                            {"regas", dataTypes_t::EMPTY, STATE_REGAS},
+                                           {"cooldown", dataTypes_t::EMPTY, STATE_COOLDOWN},
                                            {"quickst", dataTypes_t::CSTRING, STATE_QUICKSTART},
                                            // Common States
                                            {"sample", dataTypes_t::UINT, STATE_SAMPLERATE},

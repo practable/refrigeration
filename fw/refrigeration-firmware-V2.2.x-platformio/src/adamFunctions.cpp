@@ -50,6 +50,14 @@ void adamFunctions::set_DO(adamName_t unit, int coilNum, bool coilState) { adams
 
 void adamFunctions::set_AO(adamName_t unit, int registerNum, uint16_t value) { adamsCtrl[unit].sendCMD(HOLDING_REGISTERS, registerNum, 0x01, value); }
 
+void adamFunctions::set_AO_voltage(adamName_t unit, int registerNum, float voltage) {
+    uint16_t adcVal = adamFunctions::adamsCtrl[unit].voltage_to_adc(voltage);
+    if (adcVal > 4095) {
+        adcVal = 4095; // limit to max value for 12 bit DAC
+    }
+    adamsCtrl[unit].sendCMD(HOLDING_REGISTERS, registerNum, 0x01, adcVal);
+}
+
 void adamFunctions::setAll_DO(adamName_t unit, int coilState) { adamsCtrl[unit].set_coils(coilState); }
 
 void adamFunctions::sample_adam6052A() {
