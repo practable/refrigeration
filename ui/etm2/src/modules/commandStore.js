@@ -248,14 +248,14 @@ const commandStore = {
         SENDW1CONTROL({ state, commit }, value) { 
             if (value == 0) {
                 //connect to the server
-                let msg = JSON.stringify({"fans":0})
+                let msg = JSON.stringify({"fanspeed":0})        //0V switch off both fans
                 state.dataSocket.send(msg);
 
                 //test on the  UI
                 commit("SETW1",0);
             
             } else if (value == 1) {
-                let msg = JSON.stringify({"fans":1})
+                let msg = JSON.stringify({"fanspeed":5})        //5V switch on both fans
                 state.dataSocket.send(msg);
 
                  //test on the  UI

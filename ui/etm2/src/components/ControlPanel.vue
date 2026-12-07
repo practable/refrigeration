@@ -1327,33 +1327,62 @@ export default {
 
 					var msgTime = obj.timestamp;
 					// Measured data from refrigeration
-					var PS1 = obj.sensors.pressure.PS1;
-					var PS2 = obj.sensors.pressure.PS2;
-					var PS3 = obj.sensors.pressure.PS3;
-					var TS1 = obj.sensors.temperature.TS1;
-					var TS2 = obj.sensors.temperature.TS2;
-					var TS3 = obj.sensors.temperature.TS3;
-					var TS4 = obj.sensors.temperature.TS4;
-					var TS5 = obj.sensors.temperature.TS5;
-					var flow = obj.sensors.misc.flow;
-					var power = obj.sensors.misc.power;
-					var TSA = obj.sensors.misc.TSA;
-					var PSA = obj.sensors.misc.PSA;
-					var HSA = obj.sensors.misc.HSA;
+					//old firmware
+					// var PS1 = obj.sensors.pressure.PS1;
+					// var PS2 = obj.sensors.pressure.PS2;
+					// var PS3 = obj.sensors.pressure.PS3;
+					// var TS1 = obj.sensors.temperature.TS1;
+					// var TS2 = obj.sensors.temperature.TS2;
+					// var TS3 = obj.sensors.temperature.TS3;
+					// var TS4 = obj.sensors.temperature.TS4;
+					// var TS5 = obj.sensors.temperature.TS5;
+					// var flow = obj.sensors.misc.flow;
+					// var power = obj.sensors.misc.power;
+					// var TSA = obj.sensors.misc.TSA;
+					// var PSA = obj.sensors.misc.PSA;
+					// var HSA = obj.sensors.misc.HSA;
+					//new firmware
+					var PS1 = obj.payload.sensors.pressure[0];
+					var PS2 = obj.payload.sensors.pressure[1];
+					var PS3 = obj.payload.sensors.pressure[2];
+					var TS1 = obj.payload.sensors.temp[0];
+					var TS2 = obj.payload.sensors.temp[1];
+					var TS3 = obj.payload.sensors.temp[2];
+					var TS4 = obj.payload.sensors.temp[3];
+					var TS5 = obj.payload.sensors.temp[4];
+					var flow = obj.payload.sensors.flow;
+					var power = obj.payload.sensors.power;
+					var TSA = obj.payload.sensors.ambient.temp;
+					var PSA = obj.payload.sensors.ambient.press;
+					var HSA = obj.payload.sensors.ambient.humid;
 
 					//controller data from refrigeration
-					var V1 = obj.valves.V1;
-					var V2 = obj.valves.V2;
-					var V3 = obj.valves.V3;
-					var V4 = obj.valves.V4;
-					var V5 = obj.valves.V5;
-					var V6 = obj.valves.V6;
-					var V7 = obj.valves.V7;
+					//old firmware
+					// var V1 = obj.valves.V1;
+					// var V2 = obj.valves.V2;
+					// var V3 = obj.valves.V3;
+					// var V4 = obj.valves.V4;
+					// var V5 = obj.valves.V5;
+					// var V6 = obj.valves.V6;
+					// var V7 = obj.valves.V7;
+					// // var V8 = obj.valves.V8;
+					// var W1 = obj.relays.W1; //fan1
+					// var W2 = obj.relays.W2; //fan2
+					// var comp = obj.relays.comp; //compressor
+					// var lights = obj.relays.lights; //light
+					//new firmware
+					var V1 = obj.payload.valves.V1;
+					var V2 = obj.payload.valves.V2;
+					var V3 = obj.payload.valves.V3;
+					var V4 = obj.payload.valves.V4;
+					var V5 = obj.payload.valves.V5;
+					var V6 = obj.payload.valves.V6;
+					var V7 = obj.payload.valves.V7;
 					// var V8 = obj.valves.V8;
-					var W1 = obj.relays.W1; //fan1
-					var W2 = obj.relays.W2; //fan2
-					var comp = obj.relays.comp; //compressor
-					var lights = obj.relays.lights; //light
+					var W1 = obj.payload.relays.cond; //fan1
+					var W2 = obj.payload.relays.evap; //fan2
+					var comp = obj.payload.relays.comp; //compressor
+					var lights = obj.payload.relays.lights; //light
 
 
 					//set the experimental measured value in store
