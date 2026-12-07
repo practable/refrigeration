@@ -303,14 +303,14 @@ const commandStore = {
         SENDLIGHTCONTROL({ state, commit }, value) { 
             if (value == 0) {
                 //connect to the server
-                let msg = JSON.stringify({"lights":0})
+                let msg = JSON.stringify({"lamp":0})
                 state.dataSocket.send(msg);
 
                 //test on the  UI
                 commit("SETlight",0);
             
             } else if (value == 1) {
-                let msg = JSON.stringify({"lights":1})
+                let msg = JSON.stringify({"lamp":1})
                 state.dataSocket.send(msg);
 
                  //test on the  UI
