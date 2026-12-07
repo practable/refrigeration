@@ -106,8 +106,8 @@ void jsonReporter::print_json() { // const instrumentData_t &data
 
     // For Arrays
     // create all the JSONarrays
-    JsonArray jsonArrayOne = jsonTX[payload_n][sensors_n].createNestedArray(pressure_n);
-    JsonArray jsonArrayTwo = jsonTX[payload_n][sensors_n].createNestedArray(temp_n);
+    // JsonArray jsonArrayOne = jsonTX[payload_n][sensors_n].createNestedArray(pressure_n);
+    //  JsonArray jsonArrayTwo = jsonTX[payload_n][sensors_n].createNestedArray(temp_n);
     // JsonArray jsonArrayThree = jsonTX[payload_n][sensors_n].createNestedArray(humidity_n);
 
     // jsonTX[F("payload")][("meta")][F("samples")].set(num_samples);
@@ -115,14 +115,22 @@ void jsonReporter::print_json() { // const instrumentData_t &data
     // for loop to place data into arrays (is it possible to just pass whole string without looping up to 200 times!?)
     for (int i = 0; i < 3; i++) {
         char float_buffer_one[8]; // issues caused by reusing buffer
-        formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
-        jsonArrayOne.add(float_buffer_one);
+        char charBuffer[6];
+        sprintf(charBuffer, "PS%d", i + 1);
+        //  formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
+        //  jsonArrayOne.add(float_buffer_one);
+        jsonTX[payload_n][sensors_n][charBuffer].set(float_buffer_one);
     }
 
     for (int i = 0; i < 5; i++) {
         char float_buffer_two[8]; // issues caused by reusing buffer
-        formatFloat(ts_vals[i], float_buffer_two, sizeof(float_buffer_two), 2);
-        jsonArrayTwo.add(float_buffer_two);
+                                  //  formatFloat(ts_vals[i], float_buffer_two, sizeof(float_buffer_two), 2);
+                                  //  jsonArrayTwo.add(float_buffer_two);
+        char charBuffer[6];
+        sprintf(charBuffer, "TS%d", i + 1);
+        //  formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
+        //  jsonArrayOne.add(float_buffer_one);
+        jsonTX[payload_n][sensors_n][charBuffer].set(float_buffer_two);
     }
 
     for (int i = 0; i < 2; i++) {
