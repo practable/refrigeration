@@ -117,7 +117,7 @@ void jsonReporter::print_json() { // const instrumentData_t &data
         char float_buffer_one[8]; // issues caused by reusing buffer
         char charBuffer[6];
         sprintf(charBuffer, "PS%d", i + 1);
-        //  formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
+        formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
         //  jsonArrayOne.add(float_buffer_one);
         jsonTX[payload_n][sensors_n][charBuffer].set(float_buffer_one);
     }
@@ -128,8 +128,8 @@ void jsonReporter::print_json() { // const instrumentData_t &data
                                   //  jsonArrayTwo.add(float_buffer_two);
         char charBuffer[6];
         sprintf(charBuffer, "TS%d", i + 1);
-        //  formatFloat(ps_vals[i], float_buffer_one, sizeof(float_buffer_one), 2);
-        //  jsonArrayOne.add(float_buffer_one);
+        formatFloat(ts_vals[i], float_buffer_two, sizeof(float_buffer_two), 2);
+        //  jsonArrayTwo.add(float_buffer_two);
         jsonTX[payload_n][sensors_n][charBuffer].set(float_buffer_two);
     }
 

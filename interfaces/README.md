@@ -29,9 +29,18 @@ _This document describes the communication interface between the UI and the Remo
     {"help",      dataTypes_t::EMPTY,    STATE_HELP}         // "Print commands list"
 
 
+
+### Example JSON Output
+_This is an example of a JSON message sent from the experiment, containing all of the experimental data and system status information available_
+
+```
+{"timestamp":114887,"payload":{"state":"WAIT","valves":{"V1":0,"V2":0,"V3":0,"V4":0,"V5":0,"V6":0,"V7":0},"relays":{"cond":0,"evap":0,"comp":0,"lights":0},"ctrls":{"cond_speed":0,"evap_speed":0},"sensors":{"PS1":"   4.45","PS2":"   7.77","PS3":"   7.92","TS1":"  22.96","TS2":"  28.81","TS3":"  27.63","TS4":"  14.83","TS5":"  20.40","flow":"   0.32","power":"   0.00","ambient":{"temp":"  24.12","press":"1027.14","humid":"  32.35"}},"meta":{"time":[114409]}}}
+```
+
+
   ### Example Commands Verbose
   
- 
+ ```
   {"set": "na"}
   {"set": "stop"}
   {"set": "valve", "to": 1,  "state": 1},    // Do not reccomend this format for this command
@@ -54,11 +63,11 @@ _This document describes the communication interface between the UI and the Remo
   {"set": "reset"},
   {"set": "info"},
   {"set": "help"}
-]
+```
   
   
   ### Example Commands Concise 
-  
+  ```
   {"na": 0}
 {"stop": 0}
 {"valve":6, "state": 1}}
@@ -81,4 +90,4 @@ _This document describes the communication interface between the UI and the Remo
 {"reset": 0}
 {"info": 0}
 {"help": 0}
-  
+  ```

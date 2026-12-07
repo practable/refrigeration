@@ -17,7 +17,7 @@
 
 // Program Attributes
 #define PROGRAM_NAME "refrigeration-V2"
-#define FIRMWARE_VERSION "2.2.2"
+#define FIRMWARE_VERSION "2.2.3"
 #define DEVELOPER "Imogen-Wren"
 
 #define ETHERNET_SHIELD 'D'
