@@ -1,5 +1,6 @@
 # Remote Labs Refrigeration Experiment
 
+This branch includes the modified version of etm2 UI that uses the v2 firmware command and data structures.
 
 ## Outline
 This system is to allow automation of a refrigeration teaching experiment, using COTS (commercial off the shelf) industrial automation controllers, 

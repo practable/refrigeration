@@ -1342,14 +1342,14 @@ export default {
 					// var PSA = obj.sensors.misc.PSA;
 					// var HSA = obj.sensors.misc.HSA;
 					//new firmware
-					var PS1 = obj.payload.sensors.pressure[0];
-					var PS2 = obj.payload.sensors.pressure[1];
-					var PS3 = obj.payload.sensors.pressure[2];
-					var TS1 = obj.payload.sensors.temp[0];
-					var TS2 = obj.payload.sensors.temp[1];
-					var TS3 = obj.payload.sensors.temp[2];
-					var TS4 = obj.payload.sensors.temp[3];
-					var TS5 = obj.payload.sensors.temp[4];
+					var PS1 = obj.payload.sensors.PS1;
+					var PS2 = obj.payload.sensors.PS2;
+					var PS3 = obj.payload.sensors.PS3;
+					var TS1 = obj.payload.sensors.TS1;
+					var TS2 = obj.payload.sensors.TS2;
+					var TS3 = obj.payload.sensors.TS3;
+					var TS4 = obj.payload.sensors.TS4;
+					var TS5 = obj.payload.sensors.TS5;
 					var flow = obj.payload.sensors.flow;
 					var power = obj.payload.sensors.power;
 					var TSA = obj.payload.sensors.ambient.temp;
